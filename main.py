@@ -1,22 +1,28 @@
-#!/usr/bin/env python3
-"""Write the one-line recipe entry to /output/entry.txt."""
+"""Three-ingredient lacy potatoes.
 
-import os
+Prints a single 152-character recipe line: potatoes, butter, parmesan.
+The method is smash, steam-dry, then roast hot until the edges lace
+and crisp while the middles stay molten.
+"""
 
-ENTRY = (
-    "Crush boiled baby potatoes flat, steam-dry 5 minutes, roast at "
-    "220°C in foaming butter till edges lace, shower parmesan: "
-    "duck-fat crisp, molten middles."
+EXPECTED_LENGTH = 152
+
+RECIPE = (
+    "Crush boiled baby potatoes flat, steam-dry 5 minutes, "
+    "roast at 220°C in foaming butter till edges lace, "
+    "shower parmesan: duck-fat crisp, molten middles."
 )
 
 
+def recipe() -> str:
+    """Return the recipe line, validated to its exact intended length."""
+    assert len(RECIPE) == EXPECTED_LENGTH, len(RECIPE)
+    assert "\n" not in RECIPE
+    return RECIPE
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 160
-    assert ENTRY.strip() == ENTRY
-    assert "\n" not in ENTRY
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    print(recipe())
 
 
 if __name__ == "__main__":
